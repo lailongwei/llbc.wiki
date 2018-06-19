@@ -3,7 +3,7 @@
 ## 初始化仓库
 在编译前，先将llbc clone到本地，请在shell(非windows平台)中或者Git Bash(windows平台)中执行下面的bash代码：
 ```bash
-# clone仓库到本
+# clone仓库到本地
 git clone https://github.com/lailongwei/llbc.git
 # 初始化submodules
 cd llbc && git submodule update --init --recursive
