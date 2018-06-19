@@ -25,14 +25,11 @@ cd llbc && git submodule update --init --recursive
 ## Windows
 1. 生成sln文件：进入库目录，并双击`WinPreBuild.bat`，会显示如下选择界面，提示你选择一个合适的visual studio版本，生成对应的sln文件：
 ![vs版本选择](https://github.com/lailongwei/llbc/blob/master/static/wiki_res/img/windows_prebuild_screenshot.png)  
-
 2. 输入一个你本机已经安装的vs版本并Enter，这里我们输入`vs2013`，在输入并且<Enter>后，脚本会自动打开windows文件系统浏览器：  
-![sln及projects目录截图](https://github.com/lailongwei/llbc/blob/master/static/wiki_res/img/llbc_win_build_dir_screenshot.png)
+![sln及projects目录截图](https://github.com/lailongwei/llbc/blob/master/static/wiki_res/img/llbc_win_build_dir_screenshot.png)  
 3. 选择llbc_vs2013.sln双击打开  
 4. 选择你要的语言对应的库编译，或者所有projects一起编译：  
-
 ![projects列表](https://github.com/lailongwei/llbc/blob/master/static/wiki_res/img/llbc_win_vs_projectlist_screenshot.png)  
-
 5. 在output/vs2013/release32中提取编译出来的lib文件  
 
 > **Tips**: *32位、64位及debug，release说明：*
