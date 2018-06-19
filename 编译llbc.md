@@ -6,7 +6,7 @@
 # clone仓库到本
 git clone https://github.com/lailongwei/llbc.git
 # 初始化submodules
-cd llbc & git submodule update --init --recursive
+cd llbc && git submodule update --init --recursive
 ```
 
 ## Windows平台
