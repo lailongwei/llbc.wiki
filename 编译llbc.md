@@ -10,3 +10,6 @@ cd llbc && git submodule update --init --recursive
 ```
 
 ## Windows平台
+Windows平台编译非常简单，生成对应版本的visual studio项目sln文件，然后打开选择项目及编译平台编译即可，步骤如下：
+1. 双击`WinPreBuild.bat`，输入`vs2005`、`vs2008`、...`vs2015`，然后Enter，脚本工具将会生成对应版本sln文件，并打开解决方案目录；
+2. 找到`llbc_vsxxxx.sln`，双击打开，选择你要编译的项目，右击属性(Properties)-》配置管理器(Configuration Manager)-》选择配置(debug32/release32/debug64/release64)-》选择平台(x86/x64)-》确定；
