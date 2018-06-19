@@ -56,9 +56,11 @@ linux/mac编译比较简单，在clone了llbc项目及init了submodules后，直
 > ...：更多指令说明请直接`make help`  
 
 在编译出来后，同样在output/gmake/release64中提取lib文件即可，或者你也可以`make install`完成安装（请先看`make help`帮助）。
-> **Tips**: *32位、64位及debug，release说明：*
-在mac及linux下默认的编译设置为release64，即release 64位版本，如果要指定编译设定，请在make的时候，传config参数，如我要编译一个llbc c++核心库的debug64版本，使用`make config=debug64 core_lib`即可编译，以下为config可以的值：
->> `config=debug64`：debug 64位版本库
->> `config=release64`：release 64位版本库
->> `config=debug32`：debug 32位版本库
->> `config=release32`：release 32位版本库
+
+### Tips: 
+**32位、64位及debug，release说明：**  
+在mac及linux下默认的编译设置为release64，即release 64位版本，如果要指定编译设定，请在make的时候，传config参数，如我要编译一个llbc c++核心库的debug64版本，使用`make config=debug64 core_lib`即可编译，以下为config可以的值：  
+> `config=debug64`：debug 64位版本库  
+> `config=release64`：release 64位版本库  
+> `config=debug32`：debug 32位版本库  
+> `config=release32`：release 32位版本库  
