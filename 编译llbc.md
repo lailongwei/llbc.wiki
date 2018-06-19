@@ -32,14 +32,19 @@ cd llbc && git submodule update --init --recursive
 ![projects列表](https://github.com/lailongwei/llbc/blob/master/static/wiki_res/img/llbc_win_vs_projectlist_screenshot.png)  
 5. 在output/vs2013/release32中提取编译出来的lib文件  
 
-> **Tips**: *32位、64位及debug，release说明：*
-llbc支持32位及64位的版本编译，同时也支持debug/release版本的编译，默认生成的项目配置为release 32配置，即编译出来的libs为32位的release版本，如果需要修改请在配置管理器里面修改即可（vs有一个问题是选择了解决方案配置后，还需要选择对应的解决方案平台，请确保你的解决方案配置选择跟平台是对应的）
+
+### Tips: 
+**32位、64位及debug，release说明：**
+> llbc支持32位及64位的版本编译，同时也支持debug/release版本的编译，默认生成的项目配置为release 32配置，即编译出来的libs为32位的release版本，如果需要修改请在配置管理器里面修改即可（vs有一个问题是选择了解决方案配置后，还需要选择对应的解决方案平台，请确保你的解决方案配置选择跟平台是对应的）  
 ![配置管理器](https://github.com/lailongwei/llbc/blob/master/static/wiki_res/img/llbc_win_configuration_choice_screenshot.png)
 
-**!!!windows问题集!!!**：
-> ***python包装库在使用时，提示无法import***：这个问题原因是llbc在链接是是动态链接msvc库的，所以会出现此问题，可以将`msvcr1x0.dll`及`msvcp1x0.dll`copy到你的python根目录即可，这里需要注意你的python是32位还是64位，不要copy错msvc库，使用objdump工具可以查看dll是32位还是64位。如果你嫌麻烦，可以安装对应版本的vs运行时库；
-> ![llbc在python中提示导入错误](https://github.com/lailongwei/llbc/blob/master/static/wiki_res/img/pyllbc_import_problem_screenshot.png)
-> ***llbc相关project编译时提示所有包含头文件无法找到***：这个问题是你的解决方案选择跟平台不对应，如选择了`debug32`但平台选择的却是`x64`，这个配置根本没有任何实际的配置存在，所以纠正平台选择或者解决方案选择就行；
+### !!!windows问题集!!!：
+**python包装库在使用时，提示无法import**：
+这个问题原因是llbc在链接是是动态链接msvc库的，所以会出现此问题，可以将`msvcr1x0.dll`及`msvcp1x0.dll`copy到你的python根目录即可，这里需要注意你的python是32位还是64位，不要copy错msvc库，使用objdump工具可以查看dll是32位还是64位。如果你嫌麻烦，可以安装对应版本的vs运行时库。
+ ![llbc在python中提示导入错误](https://github.com/lailongwei/llbc/blob/master/static/wiki_res/img/pyllbc_import_problem_screenshot.png)
+
+**llbc相关project编译时提示所有包含头文件无法找到**：
+这个问题是你的解决方案选择跟平台不对应，如选择了`debug32`但平台选择的却是`x64`，这个配置根本没有任何实际的配置存在，所以纠正平台选择或者解决方案选择就行。
 
 ## Linux/Mac
 linux/mac编译比较简单，在clone了llbc项目及init了submodules后，直接make你要的语言库即可，如我要c++核心库：`make core_lib`，下面贴出对应语言对应的make arguments:
