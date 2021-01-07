@@ -1,0 +1,5 @@
+llbc框架当前主要被游戏产品采用，由于采用的是源码方式开源/分发，所以还会有一些有采用llbc的产品未被记录，也欢迎大家补充，以下是有采用llbc作为开发框架的游戏列表。
+## ShowCase（商业案例）：
+| [龙腾简合--苏丹的复仇](http://www.ltjianhe.com/koh.html)|[龙腾简合--苏丹传奇](https://www.mop.com/shouyou/60290.html)|[龙腾简合--帝国时代](http://www.ltjianhe.com/boe.html)|[龙腾简合--永恒之战](http://www.ltjianhe.com/woe.html)|[龙腾简合--诸王黎明](http://www.ltjianhe.com/rok.html) |
+| ------------ | ------------ | ------------ | ------------ | ------------ |
+|![龙腾简合-苏丹的复仇](https://github.com/lailongwei/llbc/blob/master/static/used_games/used_game__onemt__%E8%8B%8F%E4%B8%B9%E7%9A%84%E5%A4%8D%E4%BB%87.png)|![龙腾简合-苏丹传奇](https://github.com/lailongwei/llbc/blob/master/static/used_games/used_game__onemt__%E8%8B%8F%E4%B8%B9%E4%BC%A0%E5%A5%87.png)|![龙腾简合-帝国时代](https://github.com/lailongwei/llbc/blob/master/static/used_games/used_game__onemt__%E5%B8%9D%E5%9B%BD%E6%97%B6%E4%BB%A3.png)|![龙腾简合-永恒之战](https://github.com/lailongwei/llbc/blob/master/static/used_games/used_game__onemt__%E6%B0%B8%E6%81%92%E4%B9%8B%E6%88%98.png)|![龙腾简合-诸王黎明](https://github.com/lailongwei/llbc/blob/master/static/used_games/used_game__onemt__%E8%AF%B8%E7%8E%8B%E9%BB%8E%E6%98%8E.png)|
