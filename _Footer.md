@@ -1,1 +1,1 @@
-test footer
+llbc(Low Level Base Component): 一个简洁、高效、跨平台、多语言支持的服务端开发框架，面向Service及Component，底层c++实现。
