@@ -3,7 +3,7 @@
 # llbc是什么?
 **llbc(Low Level Base Component)**: **一个简洁的跨平台服务器开发框架**。基于llbc框架，开发者甚至可以做到**只需要一个llbc框架，就能完成整个服务器的所有功能开发支持，特别在游戏服务器开发上**，最基于llbc构建的服务器将只会有一个三方库依赖：llbc。
 
-* 支持平台：`Windows(Full)`、`Linux(Full)`、`Macosx(Full)`、`iOS(理论支持，不再跟进编译跟测试)`、`Android(理论支持，不再编译跟测试)`
+* 支持平台：`Windows(Full)`、`Linux(Full)`、`Macosx(Full, x86/arm arch)`、`iOS(理论支持，不再跟进编译跟测试)`、`Android(理论支持，不再编译跟测试)`
 * 支持语言：`c++(Full)`、`python(Full)`、`lua(partial)`、`c#(partial)`
 
 llbc框架主要有以下特点：
