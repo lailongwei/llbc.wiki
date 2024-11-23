@@ -1,5 +1,9 @@
 欢迎阅读**llbc**使用手册！
 
+llbc其实是什么，连我自己也不清楚，它不像[skynet](https://github.com/cloudwu/skynet)、[log4cxx](https://github.com/apache/logging-log4cxx)一样，在某一个领域提供一套解决方案让开发者解决一条线问题，也不像[jsoncpp](https://github.com/open-source-parsers/jsoncpp)、[tinyxml](https://github.com/leethomason/tinyxml2)一样，在某一个特定技术点上，提供一个类工具库让开发者解决点状问题，llbc更像是一个: 
+- **提供一套麻雀虽小，但五脏具全的框架，让开发者以最小成本（学习成本、使用成本、集成成本）服务器开发中的绝大部分能力支持，且是一套整合的、统一的能力支持，而不是离散的支持
+- **提供一套基于`app` -> `service` -> `component`范式，让服务器功能设计及实现以最优雅的方式落地，且近乎可无限扩展的能力
+
 # llbc是什么?
 **llbc(Low Level Base Component)**: **一个简洁的跨平台服务器开发框架**。基于llbc框架，开发者甚至可以做到**只需要一个llbc框架，就能完成整个服务器的所有功能开发支持，特别在游戏服务器开发上**，最基于llbc构建的服务器将只会有一个三方库依赖：llbc。
 
