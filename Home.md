@@ -73,8 +73,8 @@ int main(int argc, char *argv[])
 ```
 
 代码解释:
-* 简单通过`llbc.h`头文件包含就能使用llbc，不需要再有任何其它头文件包含及设置要求
-* llbc框架要求开发者在`main()`函数中初始化，同时离开`main()`时清理：
+* 简单通过`llbc.h`头文件包含就能使用llbc，不需要再包含其它头文件及设置参数
+* llbc框架要求开发者：在`main()`函数中初始化，同时离开`main()`时清理：
   * `LLBC_Startup()`完成框架初始化
   * `LLBC_Cleanup()`完成框架清理
 
@@ -86,7 +86,7 @@ int main(int argc, char *argv[])
 #include <llbc.h>
 using namespace llbc;
 
-// 定义将要进行序列化/反序列化的数据结构, 无需要求继承某个基类
+// 定义将要进行序列化/反序列化的数据结构, 无需继承某个基类
 struct PlayerData
 {
     uint64 playerId;
@@ -128,7 +128,7 @@ int main(int argc, char *argv[])
     // 定义一个流对象
     LLBC_Stream stream;
 
-    // 定义将要序列化的数据对象:
+    // 定义将要序列化的数据对象
     int i32Data;
     uint32 ui32Data;
     double doubleData;
@@ -152,7 +152,7 @@ int main(int argc, char *argv[])
            >> ui32Data
            >> doubleData
            >> strData
-           >> complexData // 重点: 任何可序列化数据类型的无限组合, LLBC_Stream都可完成序列化
+           >> complexData // 重点: 任何可序列化数据类型的无限组合, LLBC_Stream都可完成反序列化
            >> playerData; // 重点: LLBC_Stream会通过方法探测机制找到PlayerData::Deserialize并调用
 
     return 0;
