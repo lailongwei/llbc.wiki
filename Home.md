@@ -178,7 +178,7 @@ using namespace llbc;
 class MyServer : public LLBC_App
 {
 public:
-    int OnStart(int argc, char *argv[], bool &finished)
+    int OnStart(int argc, char *argv[], bool &finished) override
     {
         // 定义timetout handler: 定时打印日志
         _timer.SetTimeoutHandler([&](LLBC_Timer *timer) {
