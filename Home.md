@@ -211,7 +211,7 @@ private:
 
 int main(int argc, char *argv[])
 {
-    // 定义MyServer实例并启动即可, LLBC_Startup/LLBC_Cleanup不需要再开发都显式调用, LLBC_App将为你处理一切
+    // 定义MyServer实例并启动即可, LLBC_Startup/LLBC_Cleanup不需要再显式调用, LLBC_App将为你处理一切
     // 通过Ctrl+C可结束进程
     return MyServer().Start(argc, argv); 
 }
