@@ -163,4 +163,69 @@ int main(int argc, char *argv[])
 代码完成的功能：
 * 完成了简单数据类型、复杂的stl容器组合类型、自定义数据类型的序列化、反序列化
 
+
+## 3.3 Quick Demo 3: App & Timer
+```
+#include <llbc.h>
+using namespace llbc;
+
+// 定义一个服务器对象, 继承LLBC_App即可, 它将托管你的主线程, 并进行基本的信号处理、crash处理工作
+class MyServer : public LLBC_App
+{
+public:
+    int OnStart(int argc, char *argv[], bool &finished)
+    {
+        // 定义timetout handler: 定时打印日志
+        _timer.SetTimeoutHandler([&](LLBC_Timer *timer) {
+            LLBC_PrintLn("%s: Timer timeout", LLBC_Time::Now().ToString().c_str());
+        });
+
+        // Schedule timer: 第一次1秒超时, 后面5秒超时(第二个参数不填写将使用第一个超时参数)
+        _timer.Schedule(LLBC_TimeSpan::oneSec, LLBC_TimeSpan::oneSec * 5);
+
+        // Log: app start
+        LLBC_PrintLn("App start...");
+
+        // 告诉app: 启动成功
+        return LLBC_OK;
+    }
+
+    void OnStop(bool &finished) override
+    {
+        // Log: app stop
+        LLBC_PrintLn("App stop...");
+
+        // Cancel timer
+        _timer.Cancel();
+    }
+
+private:
+    // 定义一个timer
+    LLBC_Timer _timer;
+};
+
+int main(int argc, char *argv[])
+{
+    // 定义MyServer实例并启动即可, LLBC_Startup/LLBC_Cleanup不需要再开发都显式调用, LLBC_App将为你处理一切
+    // 通过Ctrl+C可结束进程
+    return MyServer().Start(argc, argv); 
+}
+
+// 程序输出:
+// App start...
+// 2024-11-27 21:45:15.987908: Timer timeout
+// 2024-11-27 21:45:16.988402: Timer timeout
+// 2024-11-27 21:45:21.990206: Timer timeout
+// App stop...
+```
+
+代码解释:
+* 通过定义`MyServer`类完成进程顶层类: App类 的定义，继承LLBC_App
+* 通过重写`OnStart()`方法来实现服务器启动时要做的代码的编写，在示例代码中启动了一个5秒一次的timer
+* 通过重写`OnStop()`方法来实现服务器关闭时要做的代码的编写
+* 在`main()`函数中，不再需要`LLBC_Startup()/LLBC_Cleanup()`调用，简单定义一个`MyServer`对象并启动即可
+
+代码完成的功能:
+* 完成了App类对主线程的完整托管及Timer功能的实现
+
 <待补充>
