@@ -165,7 +165,7 @@ int main(int argc, char *argv[])
 
 
 ## 3.3 Quick Demo 3: App & Timer
-```
+```c++
 #include <llbc.h>
 using namespace llbc;
 
