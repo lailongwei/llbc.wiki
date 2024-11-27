@@ -169,7 +169,12 @@ int main(int argc, char *argv[])
 #include <llbc.h>
 using namespace llbc;
 
-// 定义一个服务器对象, 继承LLBC_App即可, 它将托管你的主线程, 并进行基本的信号处理、crash处理工作
+// 定义一个服务器对象, 继承LLBC_App即可, 它将托管你的主线程
+// App对象将进行:
+// - 信号处理工作: 如reload/stop信号处理
+// - crash处理工作: crash捕获及处理, 包括框架及业务的安全退出支持
+// - app级别配置读取工作: 框架强大的地方, 服务器/app 配置将被llbc框架加载并可直接使用
+// - 其它所有app层相关的工作, 你甚至可以扩展它
 class MyServer : public LLBC_App
 {
 public:
