@@ -48,6 +48,8 @@ llbc为大多数服务器开发者供了一整套：平台差异隔离(`core/os`
 让我们直接开门见山，开撸吧。
 
 ## 3.1 Quick Demo 1: Hello World
+以下示例展示最简单的llbc demo: `print Hello World`, 更多是告知大家如何初始化及清理llbc框架(llbc框架使用前要求初始化, 关闭前要求清理)。
+
 ```c++
 // 包含llbc框架头文件, 并using
 #include <llbc.h>
@@ -78,6 +80,8 @@ int main(int argc, char *argv[])
 * 输出了一行`Hello World!`
 
 ## 3.2 Quick Demo 2: 流&流操作
+在llbc中，流&流操作通过`LLBC_Stream`完成，`LLBC_Stream`非常强大且简单易用，以下示例以最首要方式展示如何用`LLBC_Stream`进行流操作.
+
 ```c++
 #include <llbc.h>
 using namespace llbc;
@@ -165,6 +169,16 @@ int main(int argc, char *argv[])
 
 
 ## 3.3 Quick Demo 3: App & Timer
+所有项目在写代码时，都会遇到第一个问题: **我要如何设计并定义我的`App`/`Server`对象，以整体管理服务器进程**, llbc提供了强大且简介的App对象: `LLBC_App`， 开发者只需要继承它并实现`OnStart`、`OnStop`方法即可获得所有App管理相关的功能支持, 包括:
+* 信号及信号处理, 如关服相关信号
+* App配置管理及强大的Reload支持(直接完成App->Service->Compoenent)联动
+* Crash捕获及处理, llbc App内置了强大的Crash捕获及处理
+* 其它所有App相关的工作
+
+我们所需要做的就只有：继承`LLBC_App`并实现相关事件接口即可。
+
+以下代码展示了`LLBC_App`及`LLBC_Timer`功能
+
 ```c++
 #include <llbc.h>
 using namespace llbc;
