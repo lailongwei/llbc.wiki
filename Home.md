@@ -46,5 +46,5 @@ llbc为大多数服务器开发者供了一整套：平台差异隔离(`core/os`
 # 3. 编译llbc
 [编译llbc](编译llbc)
 
-# 3. Quick Start
+# 4. Quick Start
 [Quick Start](Quick-Start)
