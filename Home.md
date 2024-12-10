@@ -43,5 +43,8 @@ llbc为大多数服务器开发者供了一整套：平台差异隔离(`core/os`
 17. 错误&错误处理：真正做到将：操作系统api、c库、gai库、socket库、...等等这些不同api库的状态码进行统一，让业务无需关注这些错误细节
 18. 其它支持：MD5、Base64、 ...
 
+# 3. 编译llbc
+[编译llbc](编译llbc)
+
 # 3. Quick Start
 [Quick Start](Quick-Start)
