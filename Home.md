@@ -44,4 +44,4 @@ llbc为大多数服务器开发者供了一整套：平台差异隔离(`core/os`
 18. 其它支持：MD5、Base64、 ...
 
 # 3. Quick Start
-[Quick Start](Quick Start.md)
+[Quick Start](Quick Start)
