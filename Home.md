@@ -169,7 +169,7 @@ int main(int argc, char *argv[])
 
 
 ## 3.3 Quick Demo 3: App & Timer
-所有项目在写代码时，都会遇到第一个问题: **我要如何设计并定义我的`App`/`Server`对象，以整体管理服务器进程**, llbc提供了强大且简介的App对象: `LLBC_App`， 开发者只需要继承它并实现`OnStart`、`OnStop`方法即可获得所有App管理相关的功能支持, 包括:
+所有项目在写代码时，都会遇到第一个问题: **我要如何设计并定义我的`App`/`Server`对象，以整体管理服务器进程**, llbc提供了强大且简洁的App对象: `LLBC_App`， 开发者只需要继承它并实现`OnStart`、`OnStop`方法即可获得所有App管理相关的功能支持, 包括:
 * 信号及信号处理, 如关服相关信号
 * App配置管理及强大的Reload支持(直接完成App->Service->Compoenent)联动
 * Crash捕获及处理, llbc App内置了强大的Crash捕获及处理
@@ -196,7 +196,9 @@ public:
     {
         // 定义timetout handler: 定时打印日志
         _timer.SetTimeoutHandler([&](LLBC_Timer *timer) {
-            LLBC_PrintLn("%s: Timer timeout", LLBC_Time::Now().ToString().c_str());
+            // 任何时候, 都可通过LLBC_App::ThisApp()获取到进程唯一的App对象
+            LLBC_PrintLn("%s: Timer timeout, app ptr:%p",
+                         LLBC_Time::Now().ToString().c_str(), LLBC_App::ThisApp<MyServer>());
         });
 
         // Schedule timer: 第一次1秒超时, 后面5秒超时(第二个参数不填写将使用第一个超时参数)
