@@ -45,3 +45,4 @@ llbc为大多数服务器开发者供了一整套：平台差异隔离(`core/os`
 
 # 3. Quick Start
 [Quick Start](Quick Start)
+[cpp核心库][cpp核心库]
