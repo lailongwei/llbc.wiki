@@ -263,7 +263,94 @@ std::cout <<"now timestamp(in micro-seconds): " <<now.GetTimestampInMicros() <<s
 
 通过以上近乎所有方式都支持的一系列构建函数`FromXXX()`，你可以很轻松构建出一个时间对象，而不必再每次遇到时间对象构建、转换时，都要查阅一堆文档及思考，特别在编写跨平台代码时。
 
-## 4.3 综合示例
+# 4.1.3 取得时间各部分分量
+通过以下接口，可以得到时间各部分的分量:
+- `int LLBC_Time::GetYear() const`: 得到年
+- `int LLBC_Time::GetMonth() const`: 得到月, 取值范围:[1, 12], 即: 1->1月分、2->2月份、...、12->12月份
+- `int LLBC_Time::GetDay() const`: 得到月内日期, 取值范围:[1, 31], 即: 1->1号、2->2号、...、31->31号
+- `int LLBC_Time::GetDayOfWeek() const`: 取得星期几, 取值范围:[0, 6], 映射：0->周日、1->周一、...、6->周六
+- `int LLBC_Time::GetDayOfMonth() const`: 取得月内第几天, 取值范围:[1, 31], **注意: 唯一一个以1起始的接口**
+- `int LLBC_Time::GetDayOfYear() const`: 取得年内第几天, 取值范围:[0, 365]
+- `int LLBC_Time::GetHour() const`: 获取天内的小时, 取值范围:[0, 23]
+- `int LLBC_Time::GetMinute() const`: 获取天内的分钟, 取值范围:[0, 59]
+- `int LLBC_Time::GetSecond() const`: 获取天内的秒数, 取值范围:[0, 59]
+- `int LLBC_Time::GetMillisecond() const`: 获取秒内的毫秒数, 取值范围:[0, 999]
+- `int LLBC_Time::GetMicrosecond() const`: 获取毫秒内的微秒数, 取值范围:[0, 999]
+
+# 4.1.4 GetDate & 周期内时间偏移
+项目开发时，经常需要获得当天零点的时间, 在`LLBC_Time`中，通过`LLBC_Time LLBC_Time::GetDate() const`即可获得:
+```c++
+// 获得当前时间
+LLBC_Time now = LLBC_Time::Now();
+// 获取当天零点时间
+LLBC_Time nowDate = now.GetDate(); // 如当前时间为 2024-12-11 21:51:08, GetDate()将返回2024-12-11 00:00:00的时间
+```
+
+除`GetDate()`需求外, 还会经常遇到: **获取天内时间偏移、小时内时间偏移、本周时间偏移**这类周期内时间偏移的需求, 这些需求`LLBC_Time`都提供了支持:
+- `LLBC_TimeSpan LLBC_Time::GetTimeOfHour() const` - 获得小时内时间偏移，即：得到时间的分钟及后面的值
+- `LLBC_TimeSpan LLBC_Time::GetTimeOfDay() const` - 获得天内时间偏移，即：得到时间的小时及后面的值（大白话：今天几时几分几秒）
+- `LLBC_TimeSpan LLBC_Time::GetTimeOfWeek() const` - 获得周内时间偏移
+- `LLBC_TimeSpan LLBC_Time::GetTimeOfMonth() const` - 获得月内时间偏移
+
+### 4.1.5 格式化LLBC_Time
+`LLBC_Time`提供了`Format()`函数来格式化时间, 参数格式同`[strftime()](https://man7.org/linux/man-pages/man3/strftime.3.html)`, 如想得到`YYYY/MM/DD`字符串，只需要`now.Format("%Y/%m/%d")`即可
+
+### 4.1.6 时间偏移操作
+项目开发时，往往会有`3.5小时后的时间是多少`这类需求，在llbc中，非常容易做到，以下为三种实现方式：
+```c++
+LLBC_Time now = LLBC_Time::Now();
+// 通过为now加一个span值, 可直接得到3.5小时后的时间对象
+LLBC_Time laterTime = now + LLBC_TimeSpan::FromHours(3, 30);
+// 这也是一种写法，开发者可根据自己的喜好选择
+// LLBC_Time laterTime = now + LLBC_TimeSpan::oneHour * 3 + LLBC_TimeSpan::oneMin * 30;
+// 这也是一种写法, 通过LLBC_Time的原始AddXXX()方法而不是通过LLBC_TimeSpan进行, 不建议, 因为不够直观
+// LLBC_Time laterTime = now.AddHours(1).AddMinutes(30);
+```
+
+通过为`LLBC_Time`对象加减一个`LLBC_TimeSpan`对象即可得到你要的时间
+
+### 4.1.7 高阶: 获取离最近的天内时刻的偏移
+项目开发中，Timer被高频使用，其中一个需求就是业务需要启动周期性的定时器，如每天8:00:00的定时器，开发者需要算第一次定时器超时值，因为第一次大概率不是24小时，这个时候就产生了一个需求：**我离最近一天8:00:00有多远？**, 这在llbc框架中是很容易实现的, 示例代码:
+```c++
+// 得到当前时间
+LLBC_Time now = LLBC_Time::Now();
+
+// 通过GetIntervalToTimeOfDay()得到离最近一天8:00:00的时间偏移
+LLBC_TimeSpan span = now.GetTintervalToTimeOfDay(LLBC_TimeSpan::oneHour * 8);
+
+// 启动定时器, so easy!
+// - 参数1 - firstPeriod: 第一次超时时间
+// - 参数2 - period:      第二次及之后的超时时间
+timer.Schedule(span, LLBC_TimeSpan::oneDay);
+```
+
+泛化一下:
+- `LLBC_Time`同样提供`离最近的小时内时刻的偏移`, 用于完成*启动Hourly定时器*需求的工作
+- `LLBC_Time`同样提供`离最近的周内时刻的偏移`, 用于完成*启动Weekly定时器*需求的工作
+
+### 4.1.8 高阶: 时间跨越判断
+项目开发中，同样有一个高频需求: 一些玩法系统是按天重置, 在玩家登录时，需要根据当前时间、上一次重置时间来判断，是否跨越了重置点，如果跨越了，强制重置，否则不重置。
+这种**是否跨越了重置点**的判断其实非常复杂，`LLBC_Time`直接提供了简单接口判断，以下是示例代码:
+```c++
+// 得到: 当前时间, 上一次重置时间
+LLBC_Time now = LLBC_Time::Now();
+LLBC_Time lastResetTime = LLBC_Time::FromMicros(data.lastResetTime);
+
+// 判断是否过了重置点(是否跨天), 假定重置点是8:00:00
+if (LLBC_Time::IsCrossedDay(lastRestTime, now, LLBC_TimeSpan::oneHour * 8))
+{
+    // 执行重置
+    // ... ...
+
+    // 更新最后重置时间
+    data.lastResetTime = now.GetTimestampInMicros();
+}
+
+// 启动重置定时器
+resetTimer.Schedule(now.GetIntervalToTimeOfDay(LLBC_TimeSpan::oneHour * 8), LLBC_TimeSpan::oneDay);
+```
+
+## 4.2 综合示例
 以下代码展示了`LLBC_Time`、`LLBC_TimeSpan`其中一部分功能:
 ```c++
 #include <llbc.h>
