@@ -211,6 +211,59 @@ int main(int argc, char *argv[])
 * `LLBC_Time`: 时间对象，描述一个绝对时间
 * `LLBC_TimeSpan`: 描述一个时间跨度对象, 如: 当前时间离下一次重置时间间隔是多少?
 
+## 4.1 LLBC_Time
+LLBC_Time为世间时间的一个表示, 通过LLBC_Time对象, 可以对世界时间进行各种访问及复杂的计算.
+ Note: `LLBC_Time`为`immutable`对象, 一旦创建, 不可修改.
+
+### 4.1.1 获取当前时间、时间戳
+如果需要获取当前时间戳而不是时间对象(可能是为了满足性能需求, 毕竟创建`LLBC_Time`有额外性能开销), 有以下方式获取:
+* 获取秒为单位的`timestamp`:
+  - [建议]`time_t LLBC_Time::NowTimestampInSecs()`: 通过`LLBC_Time`的静态方法获得
+  - [不建议]`time_t time(nullptr)`: 使用操作系统api`time()`获得
+* 获取毫秒为单位的`timestamp`:
+  - [建议]`sint64 LLBC_Time::NowTimestampInMillis()`: 通过`LLBC_Time`的静态方法获得
+  - [不建议]`sint64 LLBC_GetMilliSeconds()`: 通过llbc的os抽象层函数直接获得, 不建议, 未来可能不再对外暴露
+  - [更不建议]`gettimeofday()`: 通过操作系统api获得, 不建议, 需要进行复杂的换算才能得到milli-seconds
+* 获取微妙为单位的`timestamp`:
+  - [建议]`sint64 LLBC_Time::NowTimestampInMicros()`: 通过`LLBC_Time`的静态方法获得
+  - [不建议]`sint64 LLBC_GetMicroSeconds()`: 通过llbc的os抽象层函数直接获得, 不建议, 未来可能不再对外暴露
+  - [更不建议]`gettimeofday()`: 通过操作系统api获得, 不建议, 需要进行复杂的换算才能得到micro-seconds
+
+在大部分情况下，并不需要极致的，建议：**任何情况下，都使用`LLBC_Time`对象来操作时间！**, 以下是用`LLBC_Time`获取当前时间及各单位粒度时间戳的示例代码:
+```c++
+// 获取当前时间
+LLBC_Time now = LLBC_Time::Now();
+
+// 得到各粒度的时间戳:
+std::cout <<"now: " <<now.ToString() <<std::endl;
+std::cout <<"now timestamp(in seconds): " <<now.GetTimestampInSecs() <<std::endl;
+std::cout <<"now timestamp(in milli-seconds): " <<now.GetTimestampInMillis() <<std::endl;
+std::cout <<"now timestamp(in micro-seconds): " <<now.GetTimestampInMicros() <<std::endl;
+```
+
+# 4.2 以各种方式构建你的时间对象
+`LLBC_Time`除了通过`Now()`构建一个当前时间对象外，还支持其它各种格式的时间对象构建，这里构建方法均为`static`：
+* 从各不同精度的`timestamp`构建`LLBC_Time`:
+  - `static LLBC_Time LLBC_Time::FromSeconds(time_t)`: 通过seconds精度的`timestamp`构建`LLBC_Time`
+  - `static LLBC_Time LLBC_Time::FromMillis(sint64)`: 通过milli-seconds精度的`timestamp`构建`LLBC_Time`
+  - `static LLBC_Time LLBC_Time::FromMicros(sint64)`: 通过micro-seconds精度的`timestamp`构建`LLBC_Time`
+* 从`struct timespec`构建`LLBC_Time`:
+  - `static LLBC_Time LLBC_Time::FromTimeSpec(const timespec &)`
+  - *Tips: `struct timespec`为second + nano_second组成的时间戳数据结构*
+* 从`struct timeval`构建`LLBC_Time`:
+  - `static LLBC_Time LLBC_Time::FromTimeVal(const timeval &)`
+  - *Tips: `struct timeval`为second + micro_second缓存的时间戳数据结构*
+* 从时间字符串构建`LLBC_Time`(如*2024-12-10 10:00:00*):
+  - `static LLBC_Time LLBC_Time::FromTimeStr(timeStr)`
+  - *Tips: 时间字符串解析性能在llbc上作了极致优化, 可放心使用, 包括参数适配及解析实现*
+* 从`struct tm`构建`LLBC_Time`:
+  - `static LLBC_Time LLBC_Time::FromTimeStruct(const tm &)`
+* 从时间各部分分量构建`LLBC_Time`:
+  - `static LLBC_Time LLBC_Time::FromTimeParts(int year, int month, int day, ...)`: 你可以通过各部分分量直接构建时间，会比通过`struct tm`结构构建来得简单
+
+通过以上近乎所有方式都支持的一系列构建函数`FromXXX()`，你可以很轻松构建出一个时间对象，而不必再每次遇到时间对象构建、转换时，都要查阅一堆文档及思考，特别在编写跨平台代码时。
+
+## 4.3 综合示例
 以下代码展示了`LLBC_Time`、`LLBC_TimeSpan`其中一部分功能:
 ```c++
 #include <llbc.h>
