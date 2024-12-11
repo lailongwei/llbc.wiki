@@ -263,7 +263,7 @@ std::cout <<"now timestamp(in micro-seconds): " <<now.GetTimestampInMicros() <<s
 
 通过以上近乎所有方式都支持的一系列构建函数`FromXXX()`，你可以很轻松构建出一个时间对象，而不必再每次遇到时间对象构建、转换时，都要查阅一堆文档及思考，特别在编写跨平台代码时。
 
-# 4.1.3 取得时间各部分分量
+### 4.1.3 取得时间各部分分量
 通过以下接口，可以得到时间各部分的分量:
 - `int LLBC_Time::GetYear() const`: 得到年
 - `int LLBC_Time::GetMonth() const`: 得到月, 取值范围:[1, 12], 即: 1->1月分、2->2月份、...、12->12月份
@@ -277,7 +277,7 @@ std::cout <<"now timestamp(in micro-seconds): " <<now.GetTimestampInMicros() <<s
 - `int LLBC_Time::GetMillisecond() const`: 获取秒内的毫秒数, 取值范围:[0, 999]
 - `int LLBC_Time::GetMicrosecond() const`: 获取毫秒内的微秒数, 取值范围:[0, 999]
 
-# 4.1.4 GetDate & 周期内时间偏移
+### 4.1.4 GetDate & 周期内时间偏移
 项目开发时，经常需要获得当天零点的时间, 在`LLBC_Time`中，通过`LLBC_Time LLBC_Time::GetDate() const`即可获得:
 ```c++
 // 获得当前时间
