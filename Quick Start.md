@@ -213,10 +213,10 @@ int main(int argc, char *argv[])
 
 ## 4.1 LLBC_Time
 LLBC_Time为世间时间的一个表示, 通过LLBC_Time对象, 可以对世界时间进行各种访问及复杂的计算.
- Note: `LLBC_Time`为`immutable`对象, 一旦创建, 不可修改.
+ Note: `LLBC_Time`为`immutable`对象, 一旦创建, 不可修改，这也意味着，你不需要对你的变量加`const`修饰。
 
 ### 4.1.1 获取当前时间、时间戳
-如果需要获取当前时间戳而不是时间对象(可能是为了满足性能需求, 毕竟创建`LLBC_Time`有额外性能开销), 有以下方式获取:
+如果需要获取当前时间戳而不是时间对象(有些需求需要满足性能需求, 毕竟创建`LLBC_Time`有额外性能开销), 有以下方式获取:
 * 获取秒为单位的`timestamp`:
   - [建议]`time_t LLBC_Time::NowTimestampInSecs()`: 通过`LLBC_Time`的静态方法获得
   - [不建议]`time_t time(nullptr)`: 使用操作系统api`time()`获得
@@ -229,7 +229,7 @@ LLBC_Time为世间时间的一个表示, 通过LLBC_Time对象, 可以对世界�
   - [不建议]`sint64 LLBC_GetMicroSeconds()`: 通过llbc的os抽象层函数直接获得, 不建议, 未来可能不再对外暴露
   - [更不建议]`gettimeofday()`: 通过操作系统api获得, 不建议, 需要进行复杂的换算才能得到micro-seconds
 
-在大部分情况下，并不需要极致的，建议：**任何情况下，都使用`LLBC_Time`对象来操作时间！**, 以下是用`LLBC_Time`获取当前时间及各单位粒度时间戳的示例代码:
+在大部分情况下，并不需要极致性能，为确保可读性及简单，建议：**大部分情况下，都使用`LLBC_Time`对象来操作时间！**, 以下是用`LLBC_Time`获取当前时间及各单位粒度时间戳的示例代码:
 ```c++
 // 获取当前时间
 LLBC_Time now = LLBC_Time::Now();
