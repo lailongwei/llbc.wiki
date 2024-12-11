@@ -241,7 +241,7 @@ std::cout <<"now timestamp(in milli-seconds): " <<now.GetTimestampInMillis() <<s
 std::cout <<"now timestamp(in micro-seconds): " <<now.GetTimestampInMicros() <<std::endl;
 ```
 
-# 4.2 以各种方式构建你的时间对象
+### 4.1.2 以各种方式构建你的时间对象
 `LLBC_Time`除了通过`Now()`构建一个当前时间对象外，还支持其它各种格式的时间对象构建，这里构建方法均为`static`：
 * 从各不同精度的`timestamp`构建`LLBC_Time`:
   - `static LLBC_Time LLBC_Time::FromSeconds(time_t)`: 通过seconds精度的`timestamp`构建`LLBC_Time`
