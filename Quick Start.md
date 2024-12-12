@@ -235,7 +235,7 @@ LLBC_Time为世间时间的一个表示, 通过LLBC_Time对象, 可以对世界�
 LLBC_Time now = LLBC_Time::Now();
 
 // 得到各粒度的时间戳:
-std::cout <<"now: " <<now.ToString() <<std::endl;
+std::cout <<"now: " <<now <<std::endl;
 std::cout <<"now timestamp(in seconds): " <<now.GetTimestampInSecs() <<std::endl;
 std::cout <<"now timestamp(in milli-seconds): " <<now.GetTimestampInMillis() <<std::endl;
 std::cout <<"now timestamp(in micro-seconds): " <<now.GetTimestampInMicros() <<std::endl;
@@ -364,15 +364,15 @@ int main(int argc, char *argv[])
 
     // 示例1: 获取当前时间(时间对象的时间精度:us)
     LLBC_Time now = LLBC_Time::Now();
-    std::cout <<"Now: " <<now.ToString() <<std::endl;
+    std::cout <<"Now: " <<now <<std::endl;
 
     // 示例2: 从字符串时间转换回时间对象
     LLBC_Time timeFromStr = LLBC_Time::FromTimeStr("2024-10-01 10:01:00");
-    std::cout <<"Construct from time str:" <<timeFromStr.ToString() <<std::endl;
+    std::cout <<"Construct from time str:" <<timeFromStr <<std::endl;
 
     // 示例3: 从各部分时间分量转换回时间对象
     LLBC_Time timeFromParts = LLBC_Time::FromTimeParts(2024, 10, 1, 10, 1, 0);
-    std::cout <<"Construct from time parts:" <<timeFromParts.ToString() <<std::endl;
+    std::cout <<"Construct from time parts:" <<timeFromParts <<std::endl;
 
     // 示例4: 得到5天后的时间
     LLBC_Time fiveDaysLaterTime = LLBC_Time::Now() + LLBC_TimeSpan::oneDay * 5;
@@ -383,7 +383,7 @@ int main(int argc, char *argv[])
     // - 如当前天内时间在7:00:00, 将返回 1 hours
     // Note: GetIntervalToTimeOfXXX()可获得指定周期内时刻的间隔
     LLBC_TimeSpan spanTime = LLBC_Time::Now().GetIntervalToTimeOfDay(LLBC_TimeSpan::oneHour * 8);
-    std::cout <<"Interval to time of day[8:00:00]:" <<spanTime.ToString() <<std::endl;
+    std::cout <<"Interval to time of day[8:00:00]:" <<spanTime <<std::endl;
 
     // 示例6: 得到两个时间点是否跨越了天内8点
     // Note: IsCrossedXXX()可确认两个时刻间是否跨越了周期内的某个时间点
@@ -393,11 +393,11 @@ int main(int argc, char *argv[])
 
     // 示例7: 计算两个时间的偏差
     spanTime = time2 - time1;
-    std::cout <<"time2 - time1:" <<spanTime.ToString() <<std::endl;
+    std::cout <<"time2 - time1:" <<spanTime <<std::endl;
 
     // 示例8: 得到下周的今天
     LLBC_Time nextWeekNow = LLBC_Time::Now() + LLBC_TimeSpan::oneWeek;
-    std::cout <<"Next week now:" <<nextWeekNow.ToString() <<std::endl;
+    std::cout <<"Next week now:" <<nextWeekNow <<std::endl;
 
     return 0;   
 }
