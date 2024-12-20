@@ -350,7 +350,33 @@ if (LLBC_Time::IsCrossedDay(lastRestTime, now, LLBC_TimeSpan::oneHour * 8))
 resetTimer.Schedule(now.GetIntervalToTimeOfDay(LLBC_TimeSpan::oneHour * 8), LLBC_TimeSpan::oneDay);
 ```
 
-## 4.2 综合示例
+## 4.2 LLBC_TimeSpan
+`LLBC_TimeSpan`表示了一个时间跨度，用于:
+* 解决复杂且容易出错的各种不同精度的时间偏移计算、换算
+* 对`LLBC_Time`进行时间偏移时使用
+
+通过`LLBC_TimeSpan::FromXXX()`来构造Span对象，也可使用`LLBC_TimeSpan`内建的各精度单位常量来构建Span对象
+
+示例：
+```c++
+// 得到一天后的时间
+LLBC_Time oneDayLater = LLBC_Time::Now() + LLBC_Time::oneDay;
+// 得到一天前的时间
+LLBC_Time oneDayBefore = LLBC_Time::Now() - LLBC_Time::oneDay;
+
+// 得到2小时30分15秒的span
+LLBC_TimeSpan span1 = LLBC_TimeSpan::FromHours(2, 30, 15);
+// 得到2小时30分钟的span的另外一种方式
+LLBC_TimeSpan span2 = LLBC_TimeSpan::oneHour * 2 + LLBC_TimeSpan::oneMiute * 30 + LLBC_TimeSpan::oneSec * 15;
+
+// 得到span的值:
+// - 得到总秒数: 2 * 3600 + 30 * 60 + 15
+LLBC_PrintLn("- Total span seconds:%d", span1.GetTotalSeconds());
+// - 得到秒部分的值: 15
+LLBC_PrintLn("- Span seconds:%d", span1.GetSeconds());
+```
+
+## 4.3 综合示例
 以下代码展示了`LLBC_Time`、`LLBC_TimeSpan`其中一部分功能:
 ```c++
 #include <llbc.h>
