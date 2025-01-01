@@ -563,7 +563,7 @@ Next week now:2024-12-17 22:14:57.943330
 # 6. Timer - LLBC_Timer & LLBC_TimerScheduler
 <待补充>
 
-# 7. 日志
+# 7. 日志 - LLBC_LoggerMgr
 <待补充>
 
 # 8. 易变量 - LLBC_Variant
