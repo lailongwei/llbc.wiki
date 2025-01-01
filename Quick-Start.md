@@ -1,13 +1,13 @@
 此文档为快速入门文档, 通过此文档, 你将能以最快的方式了解、上手llbc，整个Quick Start文档浏览完大概需要花费你1天左右时间.
 
-`Talk is cheap. Show me the code. --Linus Torvalds`
-
 > Tips: QuickStart所有章节示例代码, 都可以在`quick_start` project中找到, 你可以直接阅读、编译及运行.
 
-让我们直接开门见山，开撸吧.
+> `Talk is cheap. Show me the code. --Linus Torvalds`
+> 
+> 让我们直接开门见山，开撸吧.
 
 # 1. Hello World
-> 阅读耗时Tips: 预计耗费时间为2-5min
+> 阅读耗时Tips: 预计耗费时间为 5min
 
 以下示例展示最简单的llbc demo: `print Hello World`, 更多是告知大家如何初始化及清理llbc框架(llbc框架使用前要求初始化, 关闭前要求清理).
 
@@ -34,7 +34,8 @@ int main(int argc, char *argv[])
 ```
 
 输出:
-![01-hello_world-output]()
+
+![01-hello_world-output](https://raw.githubusercontent.com/wiki/lailongwei/llbc/static/quick_start/01-hello_world-output.png)
 
 QuickStart完成的功能:
 * Print `Hello World!`
@@ -43,7 +44,7 @@ QuickStart引入的知识点:
 * 如何在项目中包含llbc框架?
   * 简单`#include <llbc.h>`并`using namespace llbc`即可在项目中包含llbc框架.
 
-* llbc框架是否需要初始化及清理？如何初始化及清理?
+* llbc框架是否需要初始化及清理? 如何初始化及清理?
   * llbc框架要求开发者显式初始化及清理;
   * 通过在`main()`函数第一行调用`LLBC_Startup()`、第二行进行`defer 调用LLBC_Cleanup()`即完成了llbc框架的初始化及清理工作.
 
@@ -56,10 +57,10 @@ QuickStart引入的知识点:
 * `LLBC_PrintLn()`: 完成print line工作.
 
 代码完成的功能：
-* 输出了一行`Hello World!`
+* 输出了一行`Hello World!`.
 
 # 2. 流&流操作 - LLBC_Stream
-> 阅读耗时Tips: 预计耗费时间为15-20min
+> 阅读耗时Tips: 预计耗费时间为 30min
 
 日常开发过程中，对字节流操作、对象序列化、反序列化非常高频使用, llbc提供了非常强大的流对象`LLBC_Stream`来帮助开发者完成：字节流操作、对象序列化、反序列化。特别地，对于对象序列化、反序列化: `LLBC_Stream`将自动化进行字节序转换操作及序列化方法的编译期探测。
 
@@ -218,7 +219,8 @@ int QuickStart_Stream::Run(int argc, char *argv[])
 ```
 
 输出:
-![02-stream-output]()
+
+![02-stream-output](https://raw.githubusercontent.com/wiki/lailongwei/llbc/static/quick_start/02-stream-output.png)
 
 `LLBC_Stream`核心设计:
 * 内部核心成员:
