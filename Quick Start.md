@@ -1,12 +1,17 @@
-
-这里将以最简单、直接方式展示llbc框架中的核心、高频功能。
+此文档为快速入门文档, 通过此文档, 你将能以最快的方式了解、上手llbc，整个Quick Start文档浏览完大概需要花费你1天左右时间.
 
 `Talk is cheap. Show me the code. --Linus Torvalds`
 
-让我们直接开门见山，开撸吧。
+> Tips: QuickStart所有章节示例代码, 都可以在`quick_start` project中找到, 你可以直接阅读、编译及运行.
+
+让我们直接开门见山，开撸吧.
 
 # 1. Hello World
-以下示例展示最简单的llbc demo: `print Hello World`, 更多是告知大家如何初始化及清理llbc框架(llbc框架使用前要求初始化, 关闭前要求清理)。
+> 阅读耗时Tips: 预计耗费时间为2-5min
+
+以下示例展示最简单的llbc demo: `print Hello World`, 更多是告知大家如何初始化及清理llbc框架(llbc框架使用前要求初始化, 关闭前要求清理).
+
+源码 - [quick_start - hello_world](https://github.com/lailongwei/llbc/tree/master/quick_start/hello_world)
 
 ```c++
 // 包含llbc框架头文件, 并using
@@ -28,102 +33,211 @@ int main(int argc, char *argv[])
 }
 ```
 
-代码解释:
-* 简单通过`llbc.h`头文件包含就能使用llbc，不需要再包含其它头文件及设置参数
-* llbc框架要求开发者：在`main()`函数中初始化，同时离开`main()`时清理：
-  * `LLBC_Startup()`完成框架初始化
-  * `LLBC_Cleanup()`完成框架清理
+输出:
+![01-hello_world-output]()
+
+QuickStart完成的功能:
+* Print `Hello World!`
+
+QuickStart引入的知识点:
+* 如何在项目中包含llbc框架?
+  * 简单`#include <llbc.h>`并`using namespace llbc`即可在项目中包含llbc框架.
+
+* llbc框架是否需要初始化及清理？如何初始化及清理?
+  * llbc框架要求开发者显式初始化及清理;
+  * 通过在`main()`函数第一行调用`LLBC_Startup()`、第二行进行`defer 调用LLBC_Cleanup()`即完成了llbc框架的初始化及清理工作.
+
+* 如何输出`Hello World!`
+  * 可通过`LLBC_PrintLn("Hello World!")`完成`Hello World!`的输出.
+
+引入的函数简介:
+* `LLBC_Startup()`: 完成框架初始化, 内部将会对框架内部所有模块、组件进行一次性初始化.
+* `LLBC_Cleanup()`: 完成框架清理, 在进程退出前, 完成框架内部模块、组件的清理.
+* `LLBC_PrintLn()`: 完成print line工作.
 
 代码完成的功能：
 * 输出了一行`Hello World!`
 
 # 2. 流&流操作 - LLBC_Stream
-在llbc中，流&流操作通过`LLBC_Stream`完成，`LLBC_Stream`非常强大且简单易用，以下示例以最首要方式展示如何用`LLBC_Stream`进行流操作.
+> 阅读耗时Tips: 预计耗费时间为15-20min
+
+日常开发过程中，对字节流操作、对象序列化、反序列化非常高频使用, llbc提供了非常强大的流对象`LLBC_Stream`来帮助开发者完成：字节流操作、对象序列化、反序列化。特别地，对于对象序列化、反序列化: `LLBC_Stream`将自动化进行字节序转换操作及序列化方法的编译期探测。
+
+源码 - [quick_start - stream](https://github.com/lailongwei/llbc/tree/master/quick_start/stream)
 
 ```c++
-#include <llbc.h>
-using namespace llbc;
+// 玩家性别enum
+enum class PlayerSex
+{
+    Male,
+    Female,
+};
 
-// 定义将要进行序列化/反序列化的数据结构, 无需继承某个基类
+// 玩家数据, 可通过编译期探测进行序列化
 struct PlayerData
 {
+    // 玩家Id
     uint64 playerId;
-    std::string playerName;
+    // 玩家名
+    LLBC_String playerName;
 
+    // 玩家等级
     int level;
+    // 玩家性别
     PlayerSex sex;
-    // ... ...
 
-    // 定义序列化方法: Serialize/serialize/ser 都可以, 你开心就好
+    // ToString
+    LLBC_String ToString() const
+    {
+        return LLBC_String().format(
+            "PlayerData[%llu, name:%s, level:%d, sex:%s]",
+            playerId,
+            playerName.c_str(),
+            level,
+            sex == PlayerSex::Female ? "Female" : "Male");
+    }
+
+    // 序列化支持
     void Serialize(LLBC_Stream &stream) const
     {
         stream << playerId
                << playerName
                << level
-               << sex
-               << ...; 
+               << sex;
     }
 
-    // 定义反序列化方法: Deserialize/deserialize/deser 都可以, 你开心就好
-    bool Deserialize(LLBC_Stream &stream) const
+    // 反序列化支持
+    bool Deserialize(LLBC_Stream &stream)
     {
         stream >> playerId
                >> playerName
                >> level
-               >> sex
-               >> ...;
+               >> sex;
+
         return true;
     }
 };
 
-// main函数
-int main(int argc, char *argv[])
+int QuickStart_Stream::Run(int argc, char *argv[])
 {
+    // 初始化llbc框架
     LLBC_Startup();
+    // Defer清理llbc框架
     LLBC_Defer(LLBC_Cleanup());
-
 
     // 定义一个流对象
     LLBC_Stream stream;
+    // 通过ToString()方法看默认Stream信息
+    LLBC_PrintLn("Default stream: %s", stream.ToString().c_str());
 
-    // 定义将要序列化的数据对象
-    int i32Data;
-    uint32 ui32Data;
-    double doubleData;
-    std::string strData;
-    std::vector<std::list<std::map<int, std::string>>> complexData;
-    PlayerData playerData;
+    // 设置字节序为networld byte order, 默认为LLBC_DefaultEndian, 可通过Config.h中的配置修改默认字节序
+    stream.SetEndian(LLBC_Endian::NetEndian);
 
-    // 对数据对象进行必要的赋值
-    // ... ...
+    // ========================= 基础数据类型序列化, 反序列化 =========================
+    LLBC_PrintLn("Basic datatypes serialize/deserialize:");
+    // 序列化numbers/string数据
+    stream << true // bool
+        << -32 // int32
+        << 32u // uint32
+        << -64ll // int64
+        << 64llu // uint64
+        << 3.14f // float
+        << 6.28 // double
+        << "Hello World!"; // string
+    // 打印stream信息
+    LLBC_PrintLn("- After serialize numbers/string, stream: %s", stream.ToString().c_str());
 
-    // 序列化
-    stream << i32Data
-           << ui32Data
-           << doubleData
-           << strData
-           << complexData // 重点: 任何可序列化数据类型的无限组合, LLBC_Stream都可完成序列化
-           << playerData; // 重点: LLBC_Stream会通过方法探测机制找到PlayerData::Serialize并调用
+    // 轻量级构造stream(attach from buffer or another stream).
+    LLBC_Stream stream2;
+    stream2.Attach(stream);
+    LLBC_PrintLn("- Attach from stream, stream2: %s", stream2.ToString().c_str());
 
-    // 反序列化
-    stream >> i32Data
-           >> ui32Data
-           >> doubleData
-           >> strData
-           >> complexData // 重点: 任何可序列化数据类型的无限组合, LLBC_Stream都可完成反序列化
-           >> playerData; // 重点: LLBC_Stream会通过方法探测机制找到PlayerData::Deserialize并调用
+    // 反序列化numbers/string数据
+    bool boolVal;
+    sint32 int32Val;
+    uint32 uint32Val;
+    sint64 int64Val;
+    uint64 uint64Val;
+    float floatVal;
+    double doubleVal;
+    LLBC_String strVal;
+    stream2 >> boolVal
+            >> int32Val
+            >> uint32Val
+            >> int64Val
+            >> uint64Val
+            >> floatVal
+            >> doubleVal
+            >> strVal;
+    // 打印stream信息及反序列化后的各numbers/string值(使用streaming方式输出)
+    std::cout << "- After deserialize numbers/string, stream: " << stream << std::endl;
+    LLBC_PrintLn("  - boolVal: %d", boolVal);
+    LLBC_PrintLn("  - int32Val: %d", int32Val);
+    LLBC_PrintLn("  - uint32Val: %d", uint32Val);
+    LLBC_PrintLn("  - int64Val: %lld", int64Val);
+    LLBC_PrintLn("  - uint64Val: %llu", uint64Val);
+    LLBC_PrintLn("  - floatVal: %f", floatVal);
+    LLBC_PrintLn("  - doubleVal: %f", doubleVal);
+    LLBC_PrintLn("  - strVal: %s", strVal.c_str());
+    LLBC_PrintLn("\n");
 
-    return 0;
+    // ========================= stl容器序列化/反序列化 =========================
+    LLBC_PrintLn("Stl container serialize/deserialize:");
+    std::vector<std::map<LLBC_String, std::set<int> > > stlContainer = {
+        {
+            { "Key1", {1, 2, 3} },
+            { "Key2", {4, 5, 6} }
+        }
+    };
+
+    // reset stream读指针
+    // stream.SetReadPos(0); // 无需reset read指针, SetWritePos(0)时, read指针将自动规整
+    // reset stream写指针
+    stream.SetWritePos(0);
+
+    // 执行读写
+    decltype(stlContainer) stlContainer2;
+    stream << stlContainer >> stlContainer2;
+    // Dump重新反序列化出来的结果(通过LLBC_Variant打印复杂容器)
+    LLBC_PrintLn("- After write & read stl container: %s, container:", LLBC_GetTypeName(stlContainer));
+    LLBC_PrintLn("  - %s", LLBC_Variant(stlContainer2).ValueToString().c_str());
+    LLBC_PrintLn("\n");
+
+    // ========================= 用户自定义类序列化 =========================
+    LLBC_PrintLn("User define class/struct serialize/deserialize:");
+    PlayerData playerData {9527llu, "Judy", 99, PlayerSex::Female};
+
+    stream.SetWritePos(0);
+    PlayerData playerData2;
+    stream << playerData >> playerData2;
+    LLBC_PrintLn("- After write & read player data, player data:");
+    LLBC_PrintLn("  - %s", playerData2.ToString().c_str());
+
+    return LLBC_OK;
 }
 ```
 
-代码解释:
-* 通过定义`PlayerData`完成自定义数据结构定义, 以进行序列化、反序列化测试
-* 在`PlayerData`中定义序列化、反序列化函数, 函数名可选，开发者根据喜好实现一个即可
-* 在`main()`中进行简单数据类型到复杂数据类型的序列化、反序列化，其中突出展示了复杂数据类型及自定义数据类型的操作
+输出:
+![02-stream-output]()
 
-代码完成的功能：
-* 完成了简单数据类型、复杂的stl容器组合类型、自定义数据类型的序列化、反序列化
+`LLBC_Stream`核心设计:
+* 内部核心成员:
+  * `void *_buf`: buffer指针
+  * `size_t _cap`: stream buffer容量
+  * `size_t _wpos`: stream写指针, 要求[0, _cap], 在重新调整`_cap`时将自动规整
+  * `size_t _rpos`: stream读指针, 要求[0, _wpos], 在更新`_wpos`时将自动规整
+
+* QuickSart完成的功能:
+  * 展示`LLBC_Stream`的基础序列化能力、字节序自动支持能力
+  * 特别地: 展示了基于方法探测的序列化能力(`PlayerData`)
+
+* QuickStart引入的知识点:
+  * `LLBC_Stream`可自动化完成所有基础数据类型的序列化(int/double/string/...)
+  * `LLBC_Stream`可自动化完成绝大部分stl containers的序列化及嵌套容器序列化, 如: `std::vector<std::list<std::map<int, std::string>>>`
+  * `LLBC_Stream`可自动探测目标类是否有实现序列化方法、反序列化方法, 并在编译期探测
+  * [示例代码未展示]`LLBC_Stream`在序列化用户自定义类时, 如果无序列化、反序列化方法被探测到, 将进行默认的`memcpy(buf, this, sizeof(*this))`操作
+  * [示例代码未展示]`LLBC_Stream`可探测目标对象是`protobuf 2` or `protobuf 3`的`message`, 进行正确的序列化、反序列化
+  * [示例代码未展示]对以上所有支持的序列化方式的类的任何组合、嵌套, `LLBC_Stream`均可完成序列化
 
 
 # 3 App及Timer - LLBC_App & LLBC_Timer
@@ -441,4 +555,35 @@ time2 - time1:02:00:00.000000
 Next week now:2024-12-17 22:14:57.943330
 ```
 
+# 5. 耗时统计 - LLBC_Stopwatch
+<待补充>
+
+# 6. Timer - LLBC_Timer & LLBC_TimerScheduler
+<待补充>
+
+# 7. 日志
+<待补充>
+
+# 8. 易变量 - LLBC_Variant
+<待补充>
+
+# 9. 动态库加载 - LLBC_Library
+<待补充>
+
+# 10. 文件&目录 - LLBC_File & LLBC_Directory
+<待补充>
+
+# 11. 事件&事件管理 - LLBC_Event & LLBC_EventMgr
+<待补充>
+
+# 12. 随机数 - LLBC_Random
+<待补充>
+
+# 13. 配置&配置读取支持
+<待补充>
+
+# 14. 线程&Task
+<待补充>
+
+# 15. Service & Component
 <待补充>
