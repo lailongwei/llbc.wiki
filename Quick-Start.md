@@ -2,10 +2,6 @@
 
 > Tips: QuickStart所有章节示例代码, 都可以在`quick_start` project中找到, 你可以直接阅读、编译及运行.
 
-> `Talk is cheap. Show me the code. --Linus Torvalds`
-> 
-> 让我们直接开门见山，开撸吧.
-
 * [Hello World](Quick-Start-‐-Hello-World): 经典Hello World示例
 * [流操作](Quick-Start-‐-Stream): `llbc`核心类`LLBC_Stream`介绍
 
