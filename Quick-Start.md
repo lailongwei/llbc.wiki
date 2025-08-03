@@ -2,8 +2,10 @@
 
 > Tips: QuickStart所有章节示例代码, 都可以在`quick_start` project中找到, 你可以直接阅读、编译及运行.
 
+Quick Start章节(项目)列表, 建议顺序阅读:
 * [Hello World](Quick-Start-‐-Hello-World): 经典Hello World示例
 * [流操作](Quick-Start-‐-Stream): `llbc`核心类`LLBC_Stream`介绍
+
 
 # 3 App及Timer - LLBC_App & LLBC_Timer
 所有项目在写代码时，都会遇到第一个问题: **我要如何设计并定义我的`App`/`Server`对象，以整体管理服务器进程**, llbc提供了强大且简洁的App对象: `LLBC_App`， 开发者只需要继承它并实现`OnStart`、`OnStop`方法即可获得所有App管理相关的功能支持, 包括:
